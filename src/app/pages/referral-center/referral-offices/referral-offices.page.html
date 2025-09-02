@@ -1,0 +1,35 @@
+<ion-header>
+  <ion-toolbar [color]="headerColor">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="{{backDefaultHref}}"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Referral Offices</ion-title>
+  </ion-toolbar>
+  <ion-toolbar [color]="headerColor">
+    <ion-searchbar placeholder="Search referral office.." [ngModel]="filterTerm" (ngModelChange)="updateSearchText($event)" animated="true"></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+<ion-content *ngIf="store.referralOfficeList">
+  <cdk-virtual-scroll-viewport
+    itemSize="50"
+    minBufferPx="900"
+    maxBufferPx="1500"
+  >
+    <ion-list>
+      <ion-list-header color="light">
+        <ion-label>Referral Offices</ion-label>
+      </ion-list-header>
+      <ion-item detail="true"
+      *ngFor="let office of referralOfficeList | searchFilter:filterTerm: ['name','company','patientIds']"
+        (click)="openItemDetails(office)"
+      >
+        <ion-icon
+          slot="start"
+          name="business-outline"
+          color="medium"
+        ></ion-icon>
+        <ion-label>{{ office.company }}</ion-label>
+      </ion-item>
+    </ion-list>
+  </cdk-virtual-scroll-viewport>
+</ion-content>

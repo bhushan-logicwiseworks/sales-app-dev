@@ -1,0 +1,36 @@
+<ion-header>
+    <ion-toolbar [color]="headerColor">
+        <ion-buttons slot="start">
+            <ion-back-button defaultHref="{{backDefaultHref}}"></ion-back-button>
+        </ion-buttons>
+        <ion-title>Pending Patients</ion-title>
+    </ion-toolbar>
+    <ion-toolbar [color]="headerColor">
+        <ion-searchbar placeholder="Search pending patient..." [ngModel]="filterTerm"
+            (ngModelChange)="updateSearchText($event)" animated="true"></ion-searchbar>
+    </ion-toolbar>
+</ion-header>
+<ion-content *ngIf="store.pendingPatientsInfo()">
+    <cdk-virtual-scroll-viewport itemSize="50" minBufferPx="900" maxBufferPx="1500">
+        <ion-list>
+            <ion-item-group
+                *ngFor="let item of store.pendingPatientsInfo()| searchFilter:filterTerm: ['name','referCompany','patientIds']">
+                <ion-item-divider sticky color="medium">
+                    <ion-label>{{ item.name }}</ion-label>
+                </ion-item-divider>
+                <ion-item detail="true" *ngFor="let pat of item.patientList" (click)="openPatient(pat.id)">
+                    <ion-icon slot="start" name="person-circle-outline" color="medium"></ion-icon>
+                    <ion-label>
+                        <h2>{{ pat.lastname }}, {{ pat.firstname }}</h2>
+                    </ion-label>
+                    <ion-note slot="end">
+                        <!-- <app-patient-status [patientStatus]="pat.patientStatus" [isPatientDetailsScreen]="false"></app-patient-status> -->
+                        <div [ngClass]="{ colorGreen: pat.patientStatus === 'A', colorRed: pat.patientStatus === 'M', colorYellow: pat.patientStatus === 'P', bold: 1===1 }">
+                            {{ pat.patientStatus }}
+                        </div>
+                    </ion-note>
+                </ion-item>
+            </ion-item-group>
+        </ion-list>
+    </cdk-virtual-scroll-viewport>
+</ion-content>

@@ -1,0 +1,224 @@
+<ion-header>
+  <ion-toolbar [color]="headerColor">
+    <ion-buttons slot="start">
+      <ion-back-button [defaultHref]="backDefaultHref" ></ion-back-button>
+    </ion-buttons>
+    <ion-title>Company KPIs</ion-title>
+  </ion-toolbar>
+</ion-header><ion-content>
+  <ion-grid>
+    <ion-row>
+      <ion-col>
+        <!-- Column 1 -->
+        <ion-grid class="customGridColum1">
+          <ion-row>
+            <ion-col>
+              <!-- Header Column 1 -->
+              <ion-card class="cards">
+                <ion-card-header>
+                  <ion-card-subtitle class="custom-ion-card-subtitle">Today : {{ today | date:'MM/dd/yyyy' }}</ion-card-subtitle>
+                </ion-card-header>
+              </ion-card>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <!-- COLUMN 1 COUNTER 1 : CGM Patient Reorders Confirmed Today -->
+              <ion-card class="cards">
+                <ion-card-header>
+                  <ion-card-subtitle>CGM Patient Reorders Confirmed Today</ion-card-subtitle>
+                  <ion-card-title>{{ cgmPatientsShippedToday?.count }}</ion-card-title>
+                </ion-card-header>
+              </ion-card>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <!-- COLUMN 1 COUNTER 2 : CGM Referrals Entered Today -->
+              <ion-card class="cards">
+                <ion-card-header>
+                  <ion-card-subtitle>CGM Referrals Entered Today</ion-card-subtitle>
+                  <ion-card-title>{{ cgmReferralsEnteredToday?.count }}</ion-card-title>
+                </ion-card-header>
+              </ion-card>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <!-- COLUMN 1 COUNTER 3 : New CGM Referrals Shipped Today -->
+              <ion-card class="cards">
+                <ion-card-header>
+                  <ion-card-subtitle>New CGM Patients Shipped Today</ion-card-subtitle>
+                  <ion-card-title>{{ newCGMReferralsShippedToday?.count }}</ion-card-title>
+                </ion-card-header>
+              </ion-card>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <!-- COLUMN 1 COUNTER 4 : Pending CGM Patient Referrals Reconciled -->
+              <ion-card class="cards">
+                <ion-card-header>
+                  <ion-card-subtitle>Pending CGM Patient Referrals Reconciled</ion-card-subtitle>
+                  <ion-card-title>{{ pendingCGMPatientReferralsReconciled?.count }}</ion-card-title>
+                </ion-card-header>
+              </ion-card>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-col>
+      <ion-col>
+        <!-- Column 2 -->
+        <ion-grid class="customGridColum2">
+          <ion-row>
+            <ion-col>
+              <!-- Header Column 2 -->
+              <ion-card class="cards">
+                <ion-card-header>
+                    <ion-card-subtitle class="custom-ion-card-subtitle">{{ today | date:'MMMM' }} - MTD</ion-card-subtitle>
+                </ion-card-header>
+              </ion-card>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <!-- COLUMN 2 COUNTER 1 : Total CGM Patients Confirmed For An Order This Month -->
+              <ion-card class="cards">
+                <ion-card-header>
+                <ion-card-subtitle>Total CGM Patients Confirmed For An Order This Month</ion-card-subtitle>
+                  <ion-card-title>{{ cgmPatientsShippedThisMonth?.count }} <span><ion-icon name="trending-up" color="success"></ion-icon> {{ cgmPatientsShippedThisMonth?.percent }}% of Potential</span></ion-card-title>
+                </ion-card-header>
+              </ion-card>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <!-- COLUMN 2 COUNTER 2 : BILLING PERFORMANCE -->
+              <ion-card class="cards">
+                <ion-card-header>
+                  <ion-card-subtitle>% of Billed Service Date Lines Colllected: 41-71 Days</ion-card-subtitle>
+                  <ion-card-title>{{ billingPerformance?.count }}</ion-card-title>
+                  <ion-card-title>{{ billingPerformance?.percent }} <span><ion-icon name="trending-down" color="danger"></ion-icon>Uncollected Total: {{ billingPerformance?.count | currency }}</span></ion-card-title>
+                </ion-card-header>
+              </ion-card>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <!-- COLUMN 2 COUNTER 4 : CGM REFERRALS ENTERED THIS MONTH -->
+              <ion-card class="cards">
+                <ion-card-header>
+                  <ion-card-subtitle>CGM Referrals Entered This Month</ion-card-subtitle>
+                  <ion-card-title>{{ cgmReferralsEnteredThisMonth?.count }}</ion-card-title>
+                </ion-card-header>
+              </ion-card>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <!-- COLUMN 2 COUNTER 2 : New CGM Patients Shipped This Month -->
+              <ion-card class="cards">
+                <ion-card-header>
+                  <ion-card-subtitle>New CGM Patients Shipped This Month</ion-card-subtitle>
+                  <ion-card-title>{{ newCGMReferralsShippedThisMonth?.count }}</ion-card-title>
+                </ion-card-header>
+              </ion-card>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <!-- COLUMN 2 COUNTER 3 : Pending CGM Patient Referrals Reconciled This Month -->
+              <ion-card class="cards" *ngIf="showPending">
+                <ion-card-header>
+                  <ion-card-subtitle>Pending CGM Patient Referrals Reconciled</ion-card-subtitle>
+                  <ion-card-title>{{ pendingCGMPatientReferralsReconciledThisMonth?.count }}</ion-card-title>
+                </ion-card-header>
+              </ion-card>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-col>
+      <ion-col>
+        <!-- Column 3 -->
+        <ion-grid>
+          <ion-row>
+            <ion-col>
+              <!-- Header Column 3 -->
+              <ion-card class="cards">
+                <ion-card-header>
+                    <ion-card-subtitle class="custom-ion-card-subtitle">TOTALS</ion-card-subtitle>
+                </ion-card-header>
+              </ion-card>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <!-- COLUMN 3 COUNTER 1 : Total Active CGM Patients -->
+              <ion-card class="cards">
+                <ion-card-header>
+                  <ion-card-subtitle>Total Active CGM Patients</ion-card-subtitle>
+                  <ion-card-title>{{ cgmTotalActivePatientsThisYear?.count }}</ion-card-title>
+                </ion-card-header>
+              </ion-card>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <!-- COLUMN 3 COUNTER 2 : Total Pending CGM Referrals -->
+              <ion-card class="cards">
+                <ion-card-header>
+                  <ion-card-subtitle>Total Pending CGM Referrals</ion-card-subtitle>
+                  <ion-card-title>{{ totalPendingCGMReferrals?.count }}</ion-card-title>
+                </ion-card-header>
+              </ion-card>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <!-- COLUMN 3 COUNTER 3 : ACTIVE EXPIRED CMN AND PA DOCUMENTS (OLD = Active CMN Expirations +14 Days) -->
+              <ion-card class="cards">
+                <ion-card-header>
+                  <ion-card-subtitle>EXPIRED VISIT NOTES, SWO’S AND PA’S</ion-card-subtitle>
+                  <ion-card-title>{{ activeCMNExpiration14Days?.count }}</ion-card-title>
+                </ion-card-header>
+              </ion-card>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <!-- COLUMN 3 COUNTER 4 : 12-Week Average # of Days From Referral Entry to Shipped -->
+              <ion-card class="cards">
+                <ion-card-header>
+                  <ion-card-subtitle>12-Week Average # of Days From Referral Entry to Shipped</ion-card-subtitle>
+                  <ion-card-title>{{ averageDaysFromReferralEntryToActiveStatus?.count }}</ion-card-title>
+                </ion-card-header>
+              </ion-card>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <!-- COLUMN 3 COUNTER 5 : % CGM Referrals Turned into Active Patients Last 12 Weeks -->
+              <ion-card class="cards">
+                <ion-card-header>
+                  <ion-card-subtitle>% CGM Referrals Turned into Active Patients Last 12 Weeks</ion-card-subtitle>
+                  <ion-card-title>{{ percentCGMReferralsTurnedIntoActivePatients?.count }}%</ion-card-title>
+                </ion-card-header>
+              </ion-card>
+            </ion-col>
+          </ion-row>
+          <ion-row>
+            <ion-col>
+              <!-- COLUMN 3 COUNTER 6 : PATIENTS USING ANSWERS REORDER PORTAL -->
+              <ion-card class="cards">
+                <ion-card-header>
+                  <ion-card-subtitle>PATIENTS USING ANSWERS REORDER PORTAL</ion-card-subtitle>
+                  <ion-card-title>{{ patientsUsingAnswersReorderPortal?.count }} <span><ion-icon name="trending-up" color="success"></ion-icon> {{ patientsUsingAnswersReorderPortal?.percent }}% of Total Active Reorder Patients</span></ion-card-title>
+                </ion-card-header>
+              </ion-card>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

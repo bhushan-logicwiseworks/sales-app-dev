@@ -1,0 +1,46 @@
+<ng-container [ngSwitch]="patientStatus" *ngIf="isPatientDetailsScreen == true">
+  <ng-container *ngSwitchCase="'A'">
+    <ion-chip color="success">
+      <ion-label>Active</ion-label>
+    </ion-chip>
+  </ng-container>
+  <ng-container *ngSwitchCase="'P'">
+    <ion-chip color="danger">
+      <ion-label>Pending</ion-label>
+    </ion-chip>
+  </ng-container>
+  <ng-container *ngSwitchCase="'M'">
+    <ion-chip color="tertiary">
+      <ion-label>Inactive Prebilling</ion-label>
+    </ion-chip>
+  </ng-container>
+  <ng-container *ngSwitchCase="'I'">
+    <ion-chip color="warning">
+      <ion-label>Inactive</ion-label>
+    </ion-chip>
+  </ng-container>
+</ng-container>
+
+
+<ng-container [ngSwitch]="patientStatus" *ngIf="isPatientDetailsScreen == false">
+  <ng-container *ngSwitchCase="'A'">
+    <ion-chip color="success">
+      <ion-label>Active</ion-label>
+    </ion-chip>
+  </ng-container>
+  <ng-container *ngSwitchCase="'P'">
+    <ion-chip color="danger">
+      <ion-label>Pending</ion-label>
+    </ion-chip>
+  </ng-container>
+  <ng-container *ngSwitchCase="'M'">
+    <ion-chip color="tertiary">
+      <ion-label>Inactive Prebilling</ion-label>
+    </ion-chip>
+  </ng-container>
+  <ng-container *ngSwitchCase="'I'">
+    <ion-chip  color="warning">
+      <ion-label>Inactive</ion-label>
+    </ion-chip>
+  </ng-container>
+</ng-container>

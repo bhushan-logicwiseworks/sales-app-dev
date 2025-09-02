@@ -1,0 +1,28 @@
+<ion-header>
+  <ion-toolbar [color]="headerColor">
+    <ion-buttons slot="start">
+      <ion-back-button  defaultHref="{{backDefaultHref}}"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Platinum Referral Accounts</ion-title>
+  </ion-toolbar>
+  <ion-toolbar [color]="headerColor">
+    <ion-searchbar placeholder="Search platinum referral account..." [ngModel]="filterTerm" (ngModelChange)="updateSearchText($event)" animated="true"></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+  <cdk-virtual-scroll-viewport
+itemSize="50"
+minBufferPx="900"
+maxBufferPx="1500"
+>
+  <ion-list>
+    <ion-list-header color="light" class="ion-text-left">
+      Select a Platinum Referral Office
+    </ion-list-header>
+      <ion-item detail="true" *ngFor="let referral of store.platinumReferralOfficeList() | searchFilter:filterTerm: ['name','company','patientIds']" (click)="navigateDetailsPage(referral)">
+        <ion-icon slot="start" name="ribbon-outline" color="medium"></ion-icon>
+        <ion-label>{{ referral.company }}</ion-label>
+      </ion-item>
+  </ion-list>
+</cdk-virtual-scroll-viewport>
+</ion-content>

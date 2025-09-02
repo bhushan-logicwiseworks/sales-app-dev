@@ -1,0 +1,21 @@
+.ionLabel {
+    font-size: 12px;
+    font-weight: normal;
+    max-width: 115px;
+    text-transform: uppercase;
+    color: #92949c;
+  }
+  ion-input {
+    font-size: 13px;
+  }
+  ion-textarea {
+    font-size: 13px;
+  }
+  .txtarea {
+    white-space: pre-line;
+  }
+  p {
+    font-family: var(--ion-font-family, inherit);
+    font-size: inherit;
+    color: var(--color);
+  }

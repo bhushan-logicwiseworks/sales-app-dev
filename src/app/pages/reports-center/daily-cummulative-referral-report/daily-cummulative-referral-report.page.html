@@ -1,0 +1,62 @@
+<ion-header>
+  <ion-toolbar [color]="headerColor">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="{{backDefaultHref}}"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Daily Cummulative Ref Report</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+  <cdk-virtual-scroll-viewport
+  itemSize="50"
+  minBufferPx="900"
+  maxBufferPx="1500"
+>
+  <ion-list>
+    
+    <ion-card   *ngFor="let pat of store.dailyCummulativeReferralReports()">
+      <ion-card-header>
+        <ion-card-title>{{ pat.referralClinic }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>        
+        <ion-item detail="false">
+          <ion-label class="ionLabel">Referral Date</ion-label>
+          <ion-text>
+            {{ pat.referralDate| dateFormat }}
+          </ion-text>
+        </ion-item>
+        <ion-item detail="false">
+          <ion-label class="ionLabel">PID</ion-label>
+          <ion-text class='p5'>
+            <p>{{ pat.pid }}</p>
+          </ion-text>
+        </ion-item>
+        <ion-item detail="false">
+          <ion-label class="ionLabel">Referral Name</ion-label>
+          <ion-text class='p5'>
+            <p>{{ pat.referralName }}</p>
+          </ion-text>
+        </ion-item>
+        <ion-item detail="false">
+          <ion-label class="ionLabel">City/State</ion-label>
+          <ion-text class='p5'>
+            <p>{{ pat.referralCity }}, {{ pat.referralState }}</p>
+          </ion-text>
+        </ion-item>
+        <ion-item detail="false">
+          <ion-label class="ionLabel">Referral Method</ion-label>
+          <ion-text class='p5'>
+            <p>{{ pat.referralMethod }}</p>
+          </ion-text>
+        </ion-item>
+        <ion-item detail="false">
+          <ion-label class="ionLabel">PRP Portal User</ion-label>
+          <ion-icon color="success" name="checkmark-circle-outline" *ngIf="pat.portalUser == 1"></ion-icon>
+          <ion-icon color="danger" name="close-circle-outline" *ngIf="pat.portalUser == 0"></ion-icon>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+
+  </ion-list>
+  </cdk-virtual-scroll-viewport>
+</ion-content>

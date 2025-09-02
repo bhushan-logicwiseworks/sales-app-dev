@@ -1,0 +1,240 @@
+{
+  "BACK_BUTTON": "Back",
+  "CANCEL_TITLE": "Cancel",
+  "SEARCH_TITLE": "Search",
+  "SAVE_TITLE": "Save",
+  "SAVED_TITLE": "Saved",
+  "EDIT_TITLE": "Edit",
+  "CAMERA_TITLE": "Camera",
+  "PHOTO_ALBUM_TITLE": "Photo Library",
+  "NOTES_TITLE": "Notes",
+  "DONE_TITLE": "Done",
+  "FAVORITE_ADDED": "Added to Favorites",
+  "FAVORITE_REMOVED": "Removed from Favorites",
+  "DELETE_TITLE": "Delete",
+  "PLEASE_CONFIRM": "Please Confirm",
+  "RECORD_SAVED_SUCCESSFULLY": "Record saved successfully!",
+  "WELCOME": "Welcome",
+  "LAST_SIGN_IN": "Last signed in:",
+  "RESET": "Reset",
+  "CONTINUE": "Continue",
+  "ERROR": "Error",
+  "SELECT_OPTION": "Select Option",
+
+  "DELETE_PHOTO_WARNING": "Are you sure you want to delete this photo? There is NO undo!",
+  
+  "TUTORIAL_SLIDE1_TITLE": "Sales Answers",
+  "TUTORIAL_SLIDE1_DESCRIPTION": "Empowering your DME sales team directly from their phone",
+  "TUTORIAL_SLIDE2_TITLE": "About Acentus",
+  "TUTORIAL_SLIDE2_DESCRIPTION": "Over 20 years helping people improve their quality of life. What's our secret? We answer the phone.",
+  "TUTORIAL_SLIDE3_TITLE": "Why Acentus",
+  "TUTORIAL_SLIDE3_DESCRIPTION": "You have a lot going on. We’ll take it from here! <br> We've made the process to begin services with us super easy.",
+  "TUTORIAL_SLIDE4_TITLE": "Ready to Start?",
+  "TUTORIAL_SLIDE4_DESCRIPTION": "Tap start to enter app",
+  "TUTORIAL_SLIDE_NEXT": "Next",
+
+  "WELCOME_TITLE": "Welcome to Acentus",
+  "WELCOME_SUBTITLE": "Specializing in medical supplies <br> for people with special healthcare needs!",
+  
+  "LOGIN": "Sign in",
+  "SIGNUP": "Sign up",
+  
+  "LOGIN_TITLE": "Sign in",
+  "LOGIN_SUBTITLE": "Enter your credentials",
+  "LOGIN_ERROR_TITLE": "Login Failed",
+  "LOGIN_ERROR": "Unable to sign in. Please check your account information and try again.",
+  "LOGIN_BUTTON": "Sign in",
+  "LOGIN_MISSING_EMAIL_TITLE": "Missing email",
+  "LOGIN_MISSING_EMAIL_ERROR": "Please enter your email address",
+  "LOGIN_MISSING_PWD_TITLE": "Missing password",
+  "LOGIN_MISSING_PWD_ERROR": "Please enter your password",
+
+  "USERNOTFOUND_ERROR_TITLE": "User not found",
+  "USERNOTFOUND_ERROR": "User not found Please try again",
+
+  "LOGOUT_ERROR_TITLE": "Logout error",
+  "LOGOUT_ERROR": "Unable to logout accout Please try again",
+
+  "LOGOUT_SUCCESS_TITLE": "User logout",
+  "LOGOUT_SUCCESS": "You are logged off",
+
+  "NOTE_ERROR_TITLE":"Missing Info",
+  "NOTE_ERROR":"Missing note or disposition",
+  "NOTE_SUCCESS_MESSAGE":"Note saved successfully!",
+  "NOTE_SUCCESS_MESSAGE_TITLE":"Saved",
+  "OFFICE_SUCCESS_TITELE":"Save Information",
+  "OFFICE_SUCCESS_MESSAGE":"The referral information has been updated!",
+  "OFFICE_SUCCESS_ERROR":"Missing referral information",
+
+  "VISITNOT_TITLE":"Fax Confirm",
+  "VISITNOT_SUCCESS":"The fax has been scheduled. It will be sent shortly.",
+  "VISITNOT_ERROR":"Please try again!",
+
+  "SWO_TITLE":"Fax Confirm",
+  "SWO_SUCCESS":"The fax has been scheduled. It will be sent shortly.",
+  "SWO_ERROR":"Please try again!",
+
+
+  "SENDFAX":"Send fax visit notes expire",
+  "SENDFAXSWO":"Send fax SWO expire",
+  "DESTRUCTIVE":"destructive",
+  "CANCLE":"Cancel",
+
+
+  "SENDZEMAIL":"Send Email",
+  "CALLING":"Place Call?",
+  
+  "SCAN_SUCCESS_MESSAGE_TITLE": "Successful",
+  "SCAN_SUCCESS_MESSAGE": "Your scanned has been sent to CommCenter",
+
+  "SCAN_ERROR_MESSAGE_TITLE": "Scanned Document",
+
+  
+
+
+  "FORGOTPASSWORD_ERROR_TITLE": "Unable to forgot password",
+  "FORGOTPASSWORD_ERROR": "Unable to forgot password. Please check your email and try again.",
+  "FORGOTPASSWORD_TITLE": "Forgot Password",
+  "FORGOTPASSWORD_SUBMIT": "Submit",
+  
+  "NAME_LABEL": "Full Name",
+  "EMAIL_LABEL": "Email",
+  
+  "PASSWORD_LABEL": "Password",
+  "CONFIRM_PASSWORD_LABEL": "Confirm Password",
+  "FORGOT_PASSWORD_BUTTON": "Forgot Password?",
+
+  "SIGNUP_TITLE": "Sign Up",
+  "SIGNUP_SUBTITLE": "Enter your information",
+  "SIGNUP_ERROR": "Unable to create account. Please check your account information and try again.",
+  "SIGNUP_BUTTON": "Sign up",
+  "SIGNUP_MISSING_FULLNAME": "Missing full name",
+  "SIGNUP_MISSING_EMAIL": "Missing email",
+  "SIGNUP_MISSING_PWD": "Missing password",
+  "SIGNUP_MISSING_PWDCONFIRM": "Missing password",
+  "SIGNUP_PWD_CONFIRM_DONT_MATCH": "Passwords don't match",
+
+  "TAB1_TITLE": "Menu",
+  "TAB2_TITLE": "Alerts",
+  "TAB3_TITLE": "Favorites",
+  "TAB4_TITLE": "Settings",
+
+  "SETTINGS_TITLE": "Settings",
+  "SETTINGS_SUBTITLE": "App Tools",
+  "SETTINGS_LANGUAGE": "Language",
+  "SETTINGS_ABOUT": "About",
+  "SETTINGS_VERSION": "Version",
+  "SETTINGS_SOUND_EFFECTS": "Sound Effects",
+  "SETTINGS_REPORT_BUG": "Report a bug",
+  "SETTINGS_FEATURE_REQUEST": "Feature request",
+  "SETTINGS_CONTACT_SUPPORT": "Contact Support",
+  "SETTINGS_SEND_LOVE": "Send Love",
+  "KEEP_ME_SIGNED_IN": "Keep me signed in",
+  "SETTINGS_SEC_PROFILE": "Personal Profile",
+  "SETTINGS_SEC_SECURITY": "Security Settings",
+  "SETTINGS_SEC_APP": "App Settings",
+  "SETTINGS_SEC_DB": "Database Settings",
+  "SETTINGS_MISC_TITLE": "Miscelaneous",
+  "SETTINGS_RESET_FORMS": "Reset My Menu",
+  "SETTINGS_RESET_GLOBAL_FORMS": "Reset Global Menu",
+  "SETTINGS_RESET_MSG": "Are you sure you want to reset your forms? Any custom changes will be lost...",
+  "SETTINGS_RESET_DONE": "The forms have been reset!",
+  "SETTINGS_ANIMATION": "Forms Animation",
+
+  "LIST_MASTER_TITLE": "Forms",
+  "LIST_MENU_TITLE": "Main Menu",
+  "LIST_SUBMENU_TITLE": "Submenu",
+  
+  "PROFILE_TITLE": "Your Profile",
+  "ORDERS_TITLE": "Your Orders",
+  "ALERTS_TITLE": "Your Alerts",
+  "CONTACTUS_TITLE": "Contact Acentus",
+  "PRODUCT_LEARNING_TITLE": "Product Learning",
+  "REGULATORY_TITLE": "Regulatory",
+
+  "PATIENT_INFO_TITLE": "Patient Info",
+  "INSURANCE_TITLE": "Insurance Information",
+  "DOCTOR_TITLE": "Doctor",
+  "EMERGENCY_CONTACTS_TITLE": "Emergency Contacts",
+  "DOCUMENTS_TITLE": "Documents",
+  "EQUIPMENT_TITLE": "Equipment",
+  "BILLING_TITLE": "Billing",
+
+  "TRACK_ORDER_TITLE": "Track Order",
+  "NEXT_ORDER_TITLE": "Next Order",
+
+  "ORDER_ALERTS_TITLE": "Order Alerts",
+  "CATHING_ALERTS_TITLE": "Cathing Alerts",
+  "PRESCRIPTION_ALERTS_TITLE": "Prescription Alerts",
+  "FEEDING_ALERTS_TITLE": "Feeding Alerts",
+
+  "SCHEDULE_CALL_TITLE": "Schedule a Call",
+  "CALL_NOW_TITLE": "Call Now",
+  "TEXT_NOW_TITLE": "Send a Text",
+  "EMAIL_NOW_TITLE": "Send an Email",
+
+  "LEARN_FEEDING_PUMPS_TITLE": "Learn Feeding Pumps",
+  "LEARN_WOUND_CARE_TITLE": "Learn Wound Care",
+  "LEARN_INCONTINENCE_TITLE": "Learn Incontinence",
+  "LEARN_UROLOGY_TITLE": "Learn Urology",
+  "LEARN_RESOURCES_TITLE": "Resources",
+
+  "MEDICARE_SUPPLIER_STANDARD_TITLE": "Medicare Supplier Standards",
+  "WARRANTY_INFORMATION_TITLE": "Warranty Information",
+  "REGULATORY_CONTACTS_TITLE": "Regulatory Contacts",
+  
+  "RECENT_TITLE": "Recent",
+  "FAVORITES_TITLE": "Favorites",
+
+  "ORDER_LIST": "Order History",
+  "INSURANCE_LIST": "Insurance List",
+  "EMERGENCY_LIST": "Emergency List",
+  "SURVEY_LIST": "Survey List",
+  "IMPORTANT_NUMBERS_LIST": "Important Numbers",
+  "IMPORTANT_WEBSITES_LIST": "Important Sites",
+
+  "NO_ITEMS_FOUND_TITLE": "No Items Found",
+  "NO_ITEMS_FOUND_DESCRIPTION": "No items found...",
+
+  "ITEM_SUBTITLE": "Item Details",
+  "ITEM_CREATE": "New Record",
+  "ITEM_OWNER": "Owner",
+  "ITEM_NUMBER": "Item Number",
+  "ITEM_NOTES": "Notes",
+  "ITEM_PHOTO": "Photo",
+  "ITEM_MISSING_NAME": "Please enter owner",
+
+  "PERSONAL_PROFILE": "Perfil Personal",
+  "CHANGE_NAME": "Change Name",
+  "CHANGE_PICTURE": "Change Picture",
+  "CHANGE_EMAIL": "Change Email",
+  "CHANGE_PASSWORD": "Change Password",
+  "DELETE_ALL": "Delete All",
+  "LOGOUT_APP": "Logout",
+  "FULL_NAME": "Full Name",
+  "ENTER_FULL_NAME": "Enter full name",
+  "NEW_EMAIL": "New Email",
+  "ENTER_NEW_EMAIL": "Enter new email",
+  "NEW_PASSWORD": "New Password",
+  "ENTER_NEW_PASSWORD": "Enter new password",
+  "TAKE_PHOTO": "Take Photo",
+  "CHOOSE_IMAGE_SOURCE": "Choose an image source",
+
+  "CALLNOW_TITLE": "Call Now",
+  "SCHEDULECALL_TITLE": "Schedule a Call",
+
+  "PICK_LANGUAGE_TITLE": "Pick Language",
+  "PICK_ANIMATION_TITLE": "Pick Animation",
+  "PICK_OPTION": "Pick an option",
+
+  "MISC_SECTION_TITLE": "Miscelaneous",
+  "VERSIONNAME": "Version",
+  "TOUCHID_TITLE": "TouchID",
+  "ENABLE_TOUCHID": "Enable TouchID",
+  "TOUCHID_SETTINGS": "TouchID Settings",
+
+  "ABOUT_TITLE": "About",
+
+  "DASHBOARD_COMPANY_KPIS_ACCESS": "User doesn't have permission to access the desired data"
+
+}

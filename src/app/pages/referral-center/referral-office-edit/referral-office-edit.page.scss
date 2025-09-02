@@ -1,0 +1,27 @@
+.ionLabel {
+    font-size: 12px;
+    font-weight: normal;
+    /* max-width: 115px; */
+    text-transform: uppercase;
+    color: #92949c;
+  }
+  ion-input {
+    font-size: inherit;
+    max-width: 75%;
+    text-transform: uppercase;
+  }
+  ion-textarea {
+    font-size: 13px;
+  }
+  .txtarea {
+    white-space: pre-line;
+  }
+  p {
+    font-family: var(--ion-font-family, inherit);
+    font-size: inherit;
+    color: var(--color);
+  }
+
+  .item.sc-ion-label-ios-h:not(.item-input):not(.item-legacy), .item:not(.item-input):not(.item-legacy) .sc-ion-label-ios-h {
+    flex-grow: 0;
+}

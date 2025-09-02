@@ -1,0 +1,23 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button [routerLink]="'/app/tabs/settings'" routerDirection="back">{{ 'CANCEL_TITLE' | translate }}</ion-button>
+    </ion-buttons>
+    <ion-title>{{ 'TOUCHID_TITLE' | translate }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="save()">{{ 'SAVE_TITLE' | translate }}</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content>  
+  <ion-list>
+    <ion-list-header color="light">
+      {{ 'TOUCHID_SETTINGS' | translate }}
+    </ion-list-header>
+    <ion-item detail="false">
+      <ion-icon slot="start" name="finger-print-outline" color="danger"></ion-icon>
+      <ion-label>{{ 'ENABLE_TOUCHID' | translate }}</ion-label>
+      <ion-toggle [(ngModel)]="touchIdEnabled" color="success"></ion-toggle>
+    </ion-item>
+  </ion-list>
+</ion-content>

@@ -1,0 +1,23 @@
+ion-icon {
+    margin-right: 12px;
+  }
+  .bold {
+    font-weight: bold;
+  }
+  .colorRed {
+    color: #FF5722;
+  }
+  .colorYellow {
+    color: #FFC107;
+  }
+  .colorGreen {
+    color: #4CAF50;
+  }
+
+  ion-label {
+    font-size: 13px !important;
+  }
+   cdk-virtual-scroll-viewport {
+  height: 100%;
+  width: 100%;
+}

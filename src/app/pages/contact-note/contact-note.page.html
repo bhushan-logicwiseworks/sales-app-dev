@@ -1,0 +1,40 @@
+<ion-header>
+  <ion-toolbar [color]="headerColor">
+    <ion-buttons slot="start">
+      <ion-button (click)="dismiss(false)">Close</ion-button>
+    </ion-buttons>
+    <ion-title>Contact Note</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+  <ion-list>
+    <ion-list-header>
+      <ion-label>
+        Add Contact Note
+      </ion-label>
+    </ion-list-header>
+    <ion-textarea maxlength="500" [(ngModel)]="note" rows="10" placeholder="Enter contact note here..."></ion-textarea>
+    <ion-radio-group *ngIf="showDisposition" (ionChange)="radioGroupChange($event)">
+      <ion-list-header>
+        <ion-label>
+          Select Patient Disposition
+        </ion-label>
+      </ion-list-header>
+      <ion-item>
+        <ion-label>Keep on Pending Incomplete</ion-label>
+        <ion-radio value="1"></ion-radio>
+      </ion-item>
+      <ion-item>
+        <ion-label>Submit for Intake Completion</ion-label>
+        <ion-radio value="2"></ion-radio>
+      </ion-item>
+      <ion-item>
+        <ion-label>Submit for M Status</ion-label>
+        <ion-radio value="3"></ion-radio>
+      </ion-item>
+    </ion-radio-group>
+  </ion-list>
+</ion-content>
+<ion-footer class="ion-padding">
+  <ion-button [color]="headerColor" expand="block" (click)="saveNote()">Save</ion-button>
+</ion-footer>

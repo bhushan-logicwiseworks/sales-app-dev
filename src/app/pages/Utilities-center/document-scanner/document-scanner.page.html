@@ -1,0 +1,16 @@
+<ion-header no-border>
+  <ion-toolbar [color]="headerColor">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="{{backDefaultHref}}"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Scan Document</ion-title>
+    <ion-buttons slot="end">
+      <ion-button color="white" (click)="sendPhoto()" [hidden]="!srcImage"
+        >Send</ion-button
+      >
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+  <ion-img [src]="srcImage" *ngIf="srcImage"></ion-img>
+</ion-content>

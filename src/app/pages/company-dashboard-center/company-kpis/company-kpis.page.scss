@@ -1,0 +1,70 @@
+ion-content {
+  --ion-background-color: #efeff4;
+}
+ion-card-header{
+  padding: 8px 16px 8px 16px;
+  flex-direction: column !important;
+
+}
+ion-card-title {
+  font-size: 72px;
+  font-weight: bolder;
+  text-align: right;
+  color: #03a9f4;
+  margin: 0;
+  span {
+    width: 100%;
+    display: table;
+    text-align: right;
+    font-size: 24px;
+  }
+}
+ion-card-subtitle {
+  font-size: 18px;
+  text-transform: uppercase;
+  font-weight: bolder;
+}
+ion-card-content {
+  text-align: right;
+  p {
+    font-size: 48px;
+  }
+}
+ion-card {
+  --ion-item-background: #fff;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  margin: 0 0 7px 0;
+  h2 {
+    font: 20px 'PT Sans Narrow';
+    font-weight: normal;
+  }
+}
+ion-col {
+  padding: 0;
+  margin: 0;
+}
+ion-row {
+  padding: 0;
+  margin: 0;
+}
+.cards {
+  min-width: 250px;
+}
+.styleTime{
+  font-size: 24px;
+}
+.custom-ion-card-subtitle {
+  color: #000;
+  text-align: center;
+}
+.customGridColum1 {
+  ion-card-title {
+    color: #ff9800;
+  }
+}
+.customGridColum2 {
+  ion-card-title {
+    color: #4a2f8f;
+  }
+}

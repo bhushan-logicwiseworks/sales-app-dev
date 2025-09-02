@@ -1,0 +1,55 @@
+<ion-header>
+  <ion-toolbar color="danger">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="{{backDefaultHref}}"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Inactive Office Details</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content *ngIf="inActiveOfficeDetails">
+  <ion-list>
+    <ion-list-header color="light">
+      <ion-label>Details</ion-label>
+    </ion-list-header>
+    <ion-item detail="false">
+      <ion-label class="ionLabel">ID</ion-label>
+      <ion-label>{{ (inActiveOfficeDetails.id) }}</ion-label>
+    </ion-item>
+    <ion-item detail="false">
+      <ion-label class="ionLabel">Company</ion-label>
+      <ion-label>{{ inActiveOfficeDetails.company }}</ion-label>
+    </ion-item>
+    <ion-item detail="false">
+      <ion-label class="ionLabel">Address</ion-label>
+      <ion-label>{{ inActiveOfficeDetails.address }}</ion-label>
+    </ion-item>
+    <ion-item detail="false">
+      <ion-label class="ionLabel">City</ion-label>
+      <ion-label>{{ inActiveOfficeDetails.city }}</ion-label>
+    </ion-item>
+    <ion-item detail="false">
+      <ion-label class="ionLabel">State</ion-label>
+      <ion-label>{{ inActiveOfficeDetails.state }}</ion-label>
+    </ion-item>
+    <ion-item detail="false">
+      <ion-label class="ionLabel">Zip</ion-label>
+      <ion-label>{{ inActiveOfficeDetails.zip }}</ion-label>
+    </ion-item>
+    <ion-item detail="false">
+        <ion-label class="ionLabel">Phone</ion-label>
+        <ion-label>{{ inActiveOfficeDetails.phone  | phoneNumber}}</ion-label>
+      </ion-item>
+    <ion-item detail="false">
+      <ion-label class="ionLabel">Category</ion-label>
+      <app-global-ion-chip-patient-category [category]="inActiveOfficeDetails.territory"></app-global-ion-chip-patient-category>
+    </ion-item>
+    <ion-item detail="false">
+      <ion-label class="ionLabel">Entry Date</ion-label>
+      <ion-label>{{ inActiveOfficeDetails.entryDate }}</ion-label>
+    </ion-item>
+    <ion-item detail="false">
+      <ion-label class="ionLabel">Sales Rep</ion-label>
+      <ion-label>{{ inActiveOfficeDetails.salesRep }}</ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>

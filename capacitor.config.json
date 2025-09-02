@@ -1,0 +1,10 @@
+{
+    "appId": "com.enappd.capBarcodeScanner",
+    "appName": "ionic-capacitor-barcode-scanner",
+    "bundledWebRuntime": false,
+    "npmClient": "npm",
+    "webDir": "docs",
+    "server": {
+      "iosScheme": "ionic"
+    }
+  }

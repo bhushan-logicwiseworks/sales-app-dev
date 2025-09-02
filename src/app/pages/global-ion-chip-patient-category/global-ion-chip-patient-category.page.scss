@@ -1,0 +1,35 @@
+  /* Customize colors based on category */
+  .cgm-color {
+    --background: var(--bg-green-100);
+    --color: var(--text-green-600);
+  }
+  
+  .enteral-color {
+    --background: var(--bg-blue-100);
+    --color: var(--text-blue-600);
+  }
+  
+  .incontinence-color {
+    --background: var(--bg-orange-100);
+    --color: var(--text-orange-600);
+  }
+  
+  .ostomy-color {
+    --background: var(--bg-purple-100);
+    --color: var(--text-purple-600);
+  }
+  
+  .urology-color {
+    --background: var(--bg-pink-100);
+    --color: var(--text-pink-600);
+  }
+  
+  .wound-color {
+    --background: var(--bg-yellow-100);
+    --color: var(--text-yellow-600);
+  }
+  
+
+  ion-chip ion-label {
+    font-size: 11px;
+  }

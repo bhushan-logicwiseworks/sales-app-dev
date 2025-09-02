@@ -1,0 +1,21 @@
+<ion-header>
+  <ion-toolbar [color]="headerColor">
+    <ion-buttons slot="start">
+      <ion-back-button  defaultHref="{{backDefaultHref}}"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Impersonation Tool</ion-title>
+  </ion-toolbar>
+  <ion-toolbar [color]="headerColor">
+    <ion-searchbar placeholder="Search Referral Source..." [(ngModel)]="filterTerm" animated="true"></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+  <ion-list>
+    <ion-list-header color="light" class="ion-text-left">
+      Select Referral to Impersonate
+    </ion-list-header>      
+    <ion-item detail="true" *ngFor="let referral of store.referralPortalImpersonateOfficeList() | searchFilter:filterTerm: ['company','id']" (click)="impersonateConfirm(referral)">
+      <ion-label>{{ referral.company }}</ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>

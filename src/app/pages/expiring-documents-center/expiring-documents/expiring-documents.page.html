@@ -1,0 +1,36 @@
+<ion-header>
+  <ion-toolbar [color]="headerColor">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="{{backDefaultHref}}"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Expiring Documents</ion-title>
+  </ion-toolbar>
+  <ion-toolbar [color]="headerColor">
+    <ion-searchbar placeholder="Search expiring document..." [ngModel]="filterTerm" (ngModelChange)="updateSearchText($event)" animated="true"></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+<ion-content  scroll-x="false">
+  <cdk-virtual-scroll-viewport
+  itemSize="10"
+  minBufferPx="900"
+  maxBufferPx="1500"
+>
+  <ion-list>
+    <ion-item-group  *ngFor="let item of store.expiringDocuments() | searchFilter:filterTerm: ['name','companyName','companyId']">
+      <ion-item-divider sticky color="medium">
+        <ion-label>{{ item.name }}</ion-label>
+      </ion-item-divider>
+      <ion-item detail="true" *ngFor="let pat of item.expiringDocumentList" (click)="openPatient(pat.id)">
+        <ion-icon slot="start" name="person-circle-outline" color="medium"></ion-icon>
+        <ion-label>
+          <h2>{{ pat.lastname }}, {{ pat.firstname }}</h2>
+          <ion-text color="danger">
+            <p *ngIf="pat.notesExpireDate | isExpiring">Visit Notes Expire: {{ pat.notesExpireDate | dateFormat }}</p>
+            <p *ngIf="pat.cmnExpire | isExpiring">SWO Expire: {{ pat.cmnExpire | dateFormat }}</p>
+          </ion-text>
+        </ion-label>
+      </ion-item>
+    </ion-item-group>
+  </ion-list>
+</cdk-virtual-scroll-viewport>
+</ion-content>

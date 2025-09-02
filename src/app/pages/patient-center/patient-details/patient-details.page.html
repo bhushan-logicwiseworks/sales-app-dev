@@ -1,0 +1,393 @@
+<ion-header>
+  <ion-toolbar [color]="headerColor">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref (click)="navigateBackPage()"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Patient</ion-title>
+  </ion-toolbar>
+  <ion-toolbar [color]="headerColor">
+    <ion-segment [(ngModel)]="selectSegment">
+      <ion-segment-button value="details">
+        <ion-label>Details</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="checklist">
+        <ion-label>Checklist</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="notes">
+        <ion-label>Notes</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="docs">
+        <ion-label>Docs</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="shipments">
+        <ion-label>Shipments</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list *ngIf="selectSegment === 'details' && patientDetails">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Patient Details</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-item detail="false">
+          <ion-label class="ionLabel">Patient ID</ion-label>
+          <ion-text class="ion-text-wrap"> {{ patientDetails.id }} </ion-text>
+        </ion-item>
+        <ion-item detail="false">
+          <ion-label class="ionLabel">Patient Name</ion-label>
+          <ion-text class="ion-text-wrap">
+            {{ patientDetails.firstname }} {{ patientDetails.lastname }}
+          </ion-text>
+        </ion-item>
+        <ion-item detail="false">
+          <ion-label class="ionLabel">DOB</ion-label>
+          <ion-text> {{ patientDetails.dob | dateFormat }} </ion-text>
+        </ion-item>
+        <ion-item detail="false">
+          <ion-label class="ionLabel">Status</ion-label>
+          <app-patient-status
+            [patientStatus]="patientDetails.patientStatus"  [isPatientDetailsScreen]="true"
+          ></app-patient-status>
+        </ion-item>
+        <ion-item detail="false">
+          <ion-label class="ionLabel">Category</ion-label>
+          <app-global-ion-chip-patient-category [category]="patientDetails.patientCategory!"></app-global-ion-chip-patient-category>
+        </ion-item>
+        <ion-item detail="false">
+          <ion-label class="ionLabel">Doctor</ion-label>
+          <ion-text> {{ patientDetails.doctor }} </ion-text>
+        </ion-item>
+        <ion-item detail="false">
+          <ion-label class="ionLabel">Referral Contact</ion-label>
+          <ion-text> {{ patientDetails.referralContact }} </ion-text>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Insurance</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-item detail="false" *ngFor="let ins of patInsurance">
+          <ion-label class="ionLabel">Insurance #{{ ins?.rank }}</ion-label>
+          <ion-text> {{ ins?.insuranceName }} </ion-text>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Important Dates</ion-card-title>
+      </ion-card-header>
+      <ion-card-content *ngIf="patientDates">
+        <ion-item detail="false">
+          <ion-label class="ionLabel">SWO Exp</ion-label>
+          <ion-text [ngClass]="{ 'danger': patientDates.swoDate | isExpiring }">
+            {{ patientDates.swoDate | dateFormat }}
+          </ion-text>
+          <ion-icon
+            *ngIf="patientDates.swoDate | isExpiring"
+            slot="end"
+            color="medium"
+            name="ellipsis-vertical"
+            (click)="sendFax(patientDates.swoDate,patientDetails.id, 2)"
+          ></ion-icon>
+        </ion-item>
+        <ion-item detail="false">
+          <ion-label class="ionLabel">Notes Exp</ion-label>
+          <ion-text
+            [ngClass]="{ 'danger': patientDates.visitNotesDate | isExpiring }"
+          >
+            {{ patientDates!.visitNotesDate | dateFormat }}
+          </ion-text>
+          <ion-icon
+            *ngIf="patientDates.visitNotesDate | isExpiring"
+            slot="end"
+            color="medium"
+            name="ellipsis-vertical"
+            (click)="sendFax(patientDates.visitNotesDate,patientDetails.id, 1)"
+          ></ion-icon>
+        </ion-item>
+        <ion-item detail="false">
+          <ion-label class="ionLabel">Referral Date</ion-label>
+          <ion-text> {{ patientDates.referralDate | dateFormat }} </ion-text>
+        </ion-item>
+        <ion-item detail="false">
+          <ion-label class="ionLabel">Inactive Date</ion-label>
+          <ion-text> {{ patientDates.inactiveDate | dateFormat }} </ion-text>
+        </ion-item>
+        <ion-item detail="false">
+          <ion-label class="ionLabel">Last DOS</ion-label>
+          <ion-text> {{ patientDates.lastDosDate | dateFormat }} </ion-text>
+        </ion-item>
+        <ion-item detail="false">
+          <ion-label class="ionLabel">Next DOS</ion-label>
+          <ion-text> {{ patientDates.nextDosDate | dateFormat }} </ion-text>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Doctor Details</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-item detail="false">
+          <ion-label class="ionLabel">First Name</ion-label>
+          <ion-text class="p5"> {{ patientDoctor?.firstName }} </ion-text>
+        </ion-item>
+        <ion-item detail="false">
+          <ion-label class="ionLabel">Last Name</ion-label>
+          <ion-text class="p5"> {{ patientDoctor?.lastName }} </ion-text>
+        </ion-item>
+        <ion-item detail="false">
+          <ion-label class="ionLabel">Address</ion-label>
+          <ion-text class="p5">
+            <p>{{ patientDoctor?.address }}</p>
+            <p>
+              {{ patientDoctor?.city }}, {{ patientDoctor?.state }} {{
+              patientDoctor?.zip }}
+            </p>
+          </ion-text>
+        </ion-item>
+        <ion-item
+          detail="false"
+          (click)="patientDoctor?.phone && callAction(patientDoctor?.phone)"
+        >
+          <ion-label class="ionLabel">Phone</ion-label>
+          <ion-text class="p5">
+            {{ patientDoctor?.phone | phoneNumber }}
+          </ion-text>
+          <ion-icon name="call-outline" color="medium" slot="end"></ion-icon>
+        </ion-item>
+        <ion-item detail="false">
+          <ion-label class="ionLabel">Fax</ion-label>
+          <ion-text class="p5">
+            {{ patientDoctor?.fax | phoneNumber }}
+          </ion-text>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Referral Source</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-item
+          detail="true"
+          (click)="openReferralOffice(patientDetails.referId)"
+        >
+          <ion-label class="ionLabel">ID</ion-label>
+          <ion-text> {{ patientDetails.referId }} </ion-text>
+        </ion-item>
+        <ion-item detail="false">
+          <ion-label class="ionLabel">Company Name</ion-label>
+          <ion-text class="p5"> {{ patientDetails.referCompany }} </ion-text>
+        </ion-item>
+        <ion-item detail="false">
+          <ion-label class="ionLabel">Name</ion-label>
+          <ion-text class="p5"> {{ patientDetails.referName }} </ion-text>
+        </ion-item>
+        <ion-item detail="false">
+          <ion-label class="ionLabel">Address</ion-label>
+          <ion-text class="p5">
+            <p>{{ patientDetails.referAddress }}</p>
+            <p>
+              {{ patientDetails.referCity }}, {{ patientDetails.referState }} {{
+              patientDetails.referZip }}
+            </p>
+          </ion-text>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Inactive Reason</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-item detail="false">
+          <ion-textarea label="Inactive Reason"
+            >{{ patientDetails.inactiveReason }}</ion-textarea
+          >
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+  </ion-list>
+
+  <ion-list *ngIf="selectSegment === 'checklist'">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Patient Onboarding Checklist</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-item detail="false">
+          <ion-label class="ionLabel2"
+            >Initial Patient Contact Attempt</ion-label
+          >
+          <ion-icon
+            slot="end"
+            color="success"
+            name="checkmark-circle"
+            *ngIf="handleToggle(patientDetails!.contactAttempt1)"
+          ></ion-icon>
+        </ion-item>
+        <ion-item detail="false">
+          <ion-label class="ionLabel2">Patient Contact Attempt #2</ion-label>
+          <ion-icon
+            slot="end"
+            color="success"
+            name="checkmark-circle"
+            *ngIf="handleToggle(patientDetails!.contactAttempt2)"
+          ></ion-icon>
+        </ion-item>
+        <ion-item detail="false">
+          <ion-label class="ionLabel2">Patient Contact Attempt #3</ion-label>
+          <ion-icon
+            slot="end"
+            color="success"
+            name="checkmark-circle"
+            *ngIf="handleToggle(patientDetails!.contactAttempt3)"
+          ></ion-icon>
+        </ion-item>
+        <ion-item detail="false">
+          <ion-label class="ionLabel2">Patient Interview</ion-label>
+          <ion-icon
+            slot="end"
+            color="success"
+            name="checkmark-circle"
+            *ngIf="handleToggle(patientDetails!.patientInteview)"
+          ></ion-icon>
+        </ion-item>
+        <ion-item detail="false">
+          <ion-label class="ionLabel2">Insurance Verified</ion-label>
+          <ion-icon
+            slot="end"
+            color="success"
+            name="checkmark-circle"
+            *ngIf="handleToggle(patientDetails!.insuranceVerified)"
+          ></ion-icon>
+        </ion-item>
+        <ion-item detail="false">
+          <ion-label class="ionLabel2">Completed PWO Received</ion-label>
+          <ion-icon
+            slot="end"
+            color="success"
+            name="checkmark-circle"
+            *ngIf="handleToggle(patientDetails!.completedPWOReceived)"
+          ></ion-icon>
+        </ion-item>
+        <ion-item detail="false">
+          <ion-label class="ionLabel2">Qualifying Notes Received</ion-label>
+          <ion-icon
+            slot="end"
+            color="success"
+            name="checkmark-circle"
+            *ngIf="handleToggle(patientDetails!.qualifyingNotesReceived)"
+          ></ion-icon>
+        </ion-item>
+        <ion-item detail="false">
+          <ion-label position="stacked">DISPOSITION HOLD NOTE</ion-label>
+          <ion-textarea label="Disposition Hold Note"
+            >{{ patientDetails?.dispositionHoldNote }}</ion-textarea
+          >
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+  </ion-list>
+
+  <ion-list *ngIf="selectSegment === 'notes'">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Contact Notes</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list>
+          <ion-item
+            detail="false"
+            *ngFor="let note of patNotes; let last = last;"
+            [ngClass]="{'last-item': last}"
+          >
+            <ion-label
+              class="ion-text-wrap doclist"
+              [ngClass]="note.priority === 'PRIORITY' ? 'danger' : ''"
+            >
+              <p class="cust-style">
+                {{note.addDate | date: 'medium'}} by {{note.addUserId}}
+              </p>
+              <span [innerHTML]="note?.note"></span>
+            </ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+  </ion-list>
+
+  <ion-list *ngIf="selectSegment === 'docs'">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Documents</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list>
+          <ion-item
+            detail="false"
+            *ngFor="let doc of store.entities(); let last = last;"
+            [ngClass]="{'last-item': last}"
+            (click)="viewDoc(doc.id)"
+          >
+            <ion-label class="ion-text-wrap">
+              <ion-text class="doclist">
+                <p>Added on {{doc.adddate | date: 'medium'}}</p>
+                {{ doc?.documentname }}
+              </ion-text>
+            </ion-label>
+            <ion-icon
+              slot="end"
+              color="medium"
+              name="download-outline"
+            ></ion-icon>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+  </ion-list>
+  <ion-list *ngIf="selectSegment === 'shipments'">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Shipments</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-item
+          detail="false"
+          *ngFor="let ship of patOrders; let last = last;"
+          [ngClass]="{'last-item': last}"
+          href="https://tracking.acentus365.com/#/track/{{ ship.trackingNumber }}"
+          target="_blank"
+          slot="end"
+        >
+        <div></div>
+          <ion-label class="ion-text-wrap">
+            <ion-text class="doclist">
+              <p>Service Date: {{ship.serviceDate | date: 'mediumDate'}}</p>
+              {{ ship?.trackingNumber }} - {{ ship?.shipStatus }}
+            </ion-text>
+          </ion-label>
+          <ion-icon
+            slot="end"
+            color="medium"
+            name="download-outline"
+          ></ion-icon>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+  </ion-list>
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button [color]="headerColor" (click)="openNoteModal()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

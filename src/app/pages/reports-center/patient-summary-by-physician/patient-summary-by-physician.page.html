@@ -1,0 +1,30 @@
+<ion-header>
+  <ion-toolbar [color]="headerColor">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="{{backDefaultHref}}"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Patient Summary by Physician Report</ion-title>
+  </ion-toolbar>
+  <ion-toolbar [color]="headerColor">
+    <ion-searchbar placeholder="Search Physician..." [ngModel]="filterTerm" (ngModelChange)="updateSearchText($event)" animated="true"></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+  <ion-list>
+    <ion-item-group *ngFor="let item of patientSummaryList | searchFilter:filterTerm: ['name', 'patientNames', 'patientIds']">
+      <ion-item-divider sticky color="medium">
+        <ion-label>{{ item.name }}</ion-label>
+      </ion-item-divider>    
+      <ion-item detail="true" *ngFor="let pat of item.patientList" (click)="openPatient(pat)">
+        <ion-icon slot="start" name="person-circle-outline" color="medium"></ion-icon>
+        <ion-label>{{ pat.id }} - {{ pat.lastname }}, {{ pat.firstname }}</ion-label>
+        <ion-note slot="end" [ngClass]="{ colorGreen: pat.patientStatus === 'A', colorRed: pat.patientStatus === 'M', colorYellow: pat.patientStatus === 'P', bold: 1===1 }">
+            <!-- <app-patient-status [patientStatus]="pat.patientStatus" [isPatientDetailsScreen]="false"></app-patient-status> -->
+            <div [ngClass]="{ colorGreen: pat.patientStatus === 'A', colorRed: pat.patientStatus === 'M', colorYellow: pat.patientStatus === 'P', bold: 1===1 }">
+                {{ pat.patientStatus }}
+            </div>
+        </ion-note>
+      </ion-item>
+    </ion-item-group>
+  </ion-list>
+</ion-content>

@@ -1,0 +1,92 @@
+<ion-header>
+  <ion-toolbar [color]="headerColor">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref (click)="navigateBackPage()"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Referral Source Details</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="edit()">Edit</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content *ngIf="referralOffice">
+  <ion-list>
+    <ion-list-header color="light">
+      <ion-label>Details</ion-label>
+    </ion-list-header>
+    <ion-item detail="false">
+      <ion-label class="ionLabel">ID</ion-label>
+      <ion-text class="ion-text-wrap">
+        {{  referralOffice.referrerId }}
+      </ion-text>
+    </ion-item>
+    <ion-item detail="false">
+      <ion-label class="ionLabel">Company</ion-label>
+      <ion-text class="ion-text-wrap">
+        {{ referralOffice.company }}
+      </ion-text>
+    </ion-item>
+    <ion-item detail="false">
+      <ion-label class="ionLabel">Platinum?</ion-label>
+      <ion-text>
+        {{ referralOffice.platinum }}
+      </ion-text>
+    </ion-item>
+    <ion-item detail="false">
+      <ion-label class="ionLabel">Portal User?</ion-label>
+      <ion-text>
+        {{ referralOffice.portalUser }}
+      </ion-text>
+    </ion-item>
+    <ion-item detail="false">
+      <ion-label class="ionLabel">Contact</ion-label>
+      <ion-text class="ion-text-wrap">
+        {{referralOffice.firstName }} {{referralOffice.lastName }}
+      </ion-text>
+    </ion-item>
+    <ion-item detail="false">
+      <ion-label class="ionLabel">Address</ion-label>
+      <ion-text class='p5'>
+        <ion-label>{{referralOffice.address }}</ion-label>
+        <ion-label>{{referralOffice.city }}, {{referralOffice.state }} {{referralOffice.zip }}</ion-label>
+      </ion-text>
+    </ion-item>
+    <ion-item detail="false" (click)="callAction(referralOffice!.phone)">
+      <ion-label class="ionLabel">Phone</ion-label>
+      <ion-text>
+        {{referralOffice.phone | phoneNumber }}
+      </ion-text>
+      <ion-icon name="call-outline" color="medium" slot="end"></ion-icon>
+    </ion-item>
+    <ion-item detail="false">
+      <ion-label class="ionLabel">Fax</ion-label>
+      <ion-text>
+        {{referralOffice.fax | phoneNumber }}
+      </ion-text>
+    </ion-item>
+    <ion-item detail="false" (click)="emailAction(referralOffice!.email)">
+      <ion-label class="ionLabel">Email</ion-label>
+      <ion-text>
+        {{referralOffice.email }}
+      </ion-text>
+      <ion-icon name="mail-outline" color="medium" slot="end"></ion-icon>
+    </ion-item>
+    
+    <ion-item detail="false">
+      <ion-label class="ionLabel">Category</ion-label>
+      <ion-text>
+        <app-global-ion-chip-patient-category [category]="referralOffice.territory"></app-global-ion-chip-patient-category>
+      </ion-text>
+    </ion-item>
+    <ion-item detail="false">
+      <ion-label class="ionLabel">Last Refer Date</ion-label>
+      <ion-text>
+        {{referralOffice.lastReferDate | dateFormat }}
+      </ion-text>
+    </ion-item>
+    <ion-item detail="false">
+      <ion-label  position="stacked" label="Notes" class="ionLabel">Notes</ion-label>
+      <ion-textarea  aria-label="Notes">{{referralOffice.notes }}</ion-textarea>
+    </ion-item>
+  </ion-list>
+</ion-content>

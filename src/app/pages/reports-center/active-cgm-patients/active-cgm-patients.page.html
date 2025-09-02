@@ -1,0 +1,26 @@
+<ion-header>
+    <ion-toolbar [color]="headerColor">
+        <ion-buttons slot="start">
+            <ion-back-button defaultHref="{{backDefaultHref}}"></ion-back-button>
+        </ion-buttons>
+        <ion-title>Active CGM Patients by Rep</ion-title>
+    </ion-toolbar>
+</ion-header>
+<ion-content *ngIf="activeCGMPatients">
+    <cdk-virtual-scroll-viewport itemSize="50" minBufferPx="900" maxBufferPx="1500">
+        <ion-list>
+            <ion-list-header color="light" class="ion-text-left">
+                Sales Reps
+            </ion-list-header>
+            <ion-item detail="true" *ngFor="let rep of activeCGMPatients;">
+                <span class="datespan">{{ rep.addDate }}</span>
+                <ion-label>{{ rep.firstname }} {{ rep.lastname }}</ion-label>
+                <ion-note slot="end">
+                    <ion-chip color="success">
+                        <ion-label> {{ rep.total }}</ion-label>
+                    </ion-chip>
+                </ion-note>
+            </ion-item>
+        </ion-list>
+    </cdk-virtual-scroll-viewport>
+</ion-content>

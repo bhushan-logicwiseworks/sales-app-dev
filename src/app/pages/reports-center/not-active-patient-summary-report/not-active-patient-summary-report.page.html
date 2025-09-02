@@ -1,0 +1,33 @@
+<ion-header>
+    <ion-toolbar [color]="headerColor">
+        <ion-buttons slot="start">
+            <ion-back-button defaultHref="{{backDefaultHref}}"></ion-back-button>
+        </ion-buttons>
+        <ion-title>Patient Summary Report - Not Active</ion-title>
+    </ion-toolbar>
+    <ion-toolbar [color]="headerColor">
+        <ion-searchbar placeholder="Search summary report.." [ngModel]="filterTerm"
+            (ngModelChange)="updateSearchText($event)" animated="true"></ion-searchbar>
+    </ion-toolbar>
+</ion-header>
+<ion-content>
+    <cdk-virtual-scroll-viewport itemSize="50" minBufferPx="900" maxBufferPx="1500">
+        <ion-list>
+            <ion-list-header color="light" class="ion-text-left">
+                Select a Patient
+            </ion-list-header>
+            <ion-item detail="true"
+                *ngFor="let pat of store.entities() | searchFilter:filterTerm: ['name','lastname','firstname']"
+                (click)="openPatient(pat)">
+                <ion-icon slot="start" name="person-circle-outline" color="medium"></ion-icon>
+                <ion-label>{{ pat.lastname }}, {{ pat.firstname }}</ion-label>
+                <ion-note slot="end">
+                    <!-- <app-patient-status [patientStatus]="pat.patientStatus" [isPatientDetailsScreen]="false"></app-patient-status> -->
+                    <div [ngClass]="{ colorGreen: pat.patientStatus === 'A', colorRed: pat.patientStatus === 'M', colorYellow: pat.patientStatus === 'P', bold: 1===1 }">
+                        {{ pat.patientStatus }}
+                    </div>
+                </ion-note>
+            </ion-item>
+        </ion-list>
+    </cdk-virtual-scroll-viewport>
+</ion-content>

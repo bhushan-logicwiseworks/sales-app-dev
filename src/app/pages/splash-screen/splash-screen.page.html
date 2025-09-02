@@ -1,0 +1,21 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="end">
+      <ion-button color='white' (click)="startApp()" [hidden]="!showSkip">Next</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content fullscreen forceOverscroll="false">
+  <div class="swiper-container" #swiperContainer>
+    <div class="swiper-wrapper">
+      <div *ngFor="let slide of slideData" class="swiper-slide {{slide.slideClass}}">
+        <h2 class="{{slide.titleClass}} divTitle" [innerHTML]="slide.title | translate"></h2>
+        <div class="divText">        
+          <p [innerHTML]="slide.description | translate"></p>
+          <p>v5.0.3</p>
+        </div>
+      </div>
+    </div>
+    <div class="swiper-pagination"></div>
+  </div>
+</ion-content>

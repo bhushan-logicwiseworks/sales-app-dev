@@ -1,0 +1,20 @@
+<ng-container [ngSwitch]="category">
+  <ion-chip *ngSwitchCase="'CGM'" class="custom-chip cgm-color">
+    <ion-label>CGM</ion-label>
+  </ion-chip>
+  <ion-chip *ngSwitchCase="'ENTERAL'" class="custom-chip enteral-color">
+    <ion-label>ENTERAL</ion-label>
+  </ion-chip>
+  <ion-chip *ngSwitchCase="'INCONTINENCE'" class="custom-chip incontinence-color">
+    <ion-label>INCONTINENCE</ion-label>
+  </ion-chip>
+  <ion-chip *ngSwitchCase="'OSTOMY'" class="custom-chip ostomy-color">
+    <ion-label>OSTOMY</ion-label>
+  </ion-chip>
+  <ion-chip *ngSwitchCase="'UROLOGY'" class="custom-chip urology-color">
+    <ion-label>UROLOGY</ion-label>
+  </ion-chip>
+  <ion-chip *ngSwitchCase="'WOUND'" class="custom-chip wound-color">
+    <ion-label>WOUND</ion-label>
+  </ion-chip>
+</ng-container>

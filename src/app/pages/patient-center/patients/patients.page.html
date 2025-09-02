@@ -1,0 +1,48 @@
+<ion-header>
+  <ion-toolbar [color]="headerColor">
+    <ion-buttons slot="start">
+      <ion-back-button [defaultHref]="backDefaultHref"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Patients</ion-title>
+  </ion-toolbar>
+  <ion-toolbar [color]="headerColor">
+    <ion-searchbar
+      placeholder="Search Patient..."
+      [(ngModel)]="filterTerm"
+      (ngModelChange)="updateSearchText($event)"
+      animated="true"
+    ></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+  <cdk-virtual-scroll-viewport
+    itemSize="50"
+    minBufferPx="900"
+    maxBufferPx="1500"
+  >
+    <ion-list>
+      <ion-item
+        detail="true"
+        *ngFor="let patient of store.entities() | searchFilter:filterTerm: ['firstname','lastname','id']"
+        (click)="openPatient(patient)"
+      >
+        <ion-icon
+          slot="start"
+          name="person-circle-outline"
+          color="medium"
+        ></ion-icon>
+        <ion-label
+          >{{ patient.lastname }}, {{ patient.firstname }} ({{ patient.id
+          }})</ion-label
+        >
+        <ion-note
+          slot="end"
+          [ngClass]="{ colorGreen: patient.patientStatus === 'A', colorRed: patient.patientStatus === 'M',
+       colorYellow: patient.patientStatus === 'P', bold: 1===1 }"
+        >
+          {{ patient.patientStatus }}
+        </ion-note>
+      </ion-item>
+    </ion-list>
+  </cdk-virtual-scroll-viewport>
+</ion-content>

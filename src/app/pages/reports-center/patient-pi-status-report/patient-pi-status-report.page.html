@@ -1,0 +1,27 @@
+<ion-header>
+    <ion-toolbar [color]="headerColor">
+        <ion-buttons slot="start">
+            <ion-back-button defaultHref="{{backDefaultHref}}"></ion-back-button>
+        </ion-buttons>
+        <ion-title>Patient PI Status Report</ion-title>
+    </ion-toolbar>
+</ion-header>
+<ion-content>
+    <cdk-virtual-scroll-viewport itemSize="50" minBufferPx="900" maxBufferPx="1500">
+        <ion-list>
+            <ion-list-header color="light">
+                <ion-label>Select Patient</ion-label>
+            </ion-list-header>
+            <ion-item detail="true" *ngFor="let pat of store.patientPiReports()" (click)="openPatient(pat.id)">
+                <ion-icon slot="start" name="person-circle-outline" color="medium"></ion-icon>
+                <ion-label>{{ pat.lastname }}, {{ pat.firstname }}</ion-label>
+                <ion-note slot="end">
+                    <!-- <app-patient-status [patientStatus]="pat.patientStatus" [isPatientDetailsScreen]="false"></app-patient-status> -->
+                    <div [ngClass]="{ colorGreen: patientStatus === 'A', colorRed: patientStatus === 'M', colorYellow: patientStatus === 'P', bold: 1===1 }">
+                        {{ patientStatus }}
+                    </div>
+                </ion-note>
+            </ion-item>
+        </ion-list>
+    </cdk-virtual-scroll-viewport>
+</ion-content>

@@ -1,0 +1,33 @@
+<ion-header>
+  <ion-toolbar color="danger">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="{{backDefaultHref}}"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Inactive Offices</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+  <cdk-virtual-scroll-viewport
+    itemSize="50"
+    minBufferPx="900"
+    maxBufferPx="1500"
+  >
+    <ion-list>
+      <ion-list-header color="light">
+        <ion-label> Offices with no referrals for more than 2 weeks </ion-label>
+      </ion-list-header>
+      <ion-item
+      *ngFor="let inactvieOffice of store.entities();"
+        (click)="openItemDetails(inactvieOffice)"
+      >
+        <ion-icon
+          slot="start"
+          name="business-outline"
+          color="medium"
+        ></ion-icon>
+        <ion-label>{{ inactvieOffice.company }}</ion-label>
+        <ion-note slot="end"> {{ inactvieOffice.territory }} </ion-note>
+      </ion-item>
+    </ion-list>
+  </cdk-virtual-scroll-viewport>
+</ion-content>
